@@ -37,8 +37,8 @@ uvicorn main:app --reload
 ## Accessing the Application
 
 Once the application is running, open your browser and navigate to:
-- http://localhost:8000 - Main page
-- http://localhost:8000/docs - API documentation
+- http://localhost:20000 - Main page
+- http://localhost:20000/docs - API documentation
 
 ## Project Structure
 
