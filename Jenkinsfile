@@ -1,8 +1,8 @@
-pipeline{
+pipeline {
     agent any
     stages {
         stage("start") {
-            step{
+            steps {
                 echo "Starting the Deployment..."
             }
         }
