@@ -49,14 +49,8 @@ pipeline {
         always {
             // Clean up the local Docker image from the Jenkins agent to save space.
             echo "Cleaning up local Docker image..."
-            try {
-                // Executes a shell command to remove the Docker image.
-                sh "docker rmi ${IMAGE_NAME}:latest"
-            } catch (Exception e) {
-                // Catches and prints any errors during the image removal process.
-                echo "Failed to remove image: ${e.getMessage()}"
-            }
-
+            // Executes a shell command to remove the Docker image, ignoring errors if it fails.
+            sh(script: "docker rmi ${IMAGE_NAME}:latest", returnStatus: true)
         }
     }
 }
