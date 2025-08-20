@@ -1,0 +1,19 @@
+# Git and CI/CD files
+.git
+.gitignore
+.dockerignore
+Jenkinsfile*
+
+# Virtual environment
+.venv
+venv
+env
+
+# Python cache and compiled files
+__pycache__/
+*.pyc
+
+# Local database file
+*.db
+*.sqlite3
+*.db-journal

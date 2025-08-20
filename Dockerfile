@@ -24,9 +24,16 @@ RUN apt-get update && apt-get install -y \
 
 WORKDIR /app
 
+# Create a non-root user and group for security
+RUN addgroup --system app && adduser --system --ingroup app app
+
 # Copy installed dependencies
 COPY --from=builder /usr/local/ /usr/local/
 
-COPY . .
+# Copy application code with correct permissions for the non-root user
+COPY --chown=app:app . .
+
+# Switch to the non-root user
+USER app
 
 CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "20000"]
