@@ -3,7 +3,7 @@ pipeline {
     stages {
         stage("start") {
             steps {
-                echo "Starting the Deployment..."
+                echo "Starting the Deployment Pipeline..."
             }
         }
     }
