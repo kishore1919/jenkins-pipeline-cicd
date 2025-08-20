@@ -43,21 +43,19 @@ pipeline {
                 }
             }
         }
-
-        post {
-            // This block runs after all stages have completed, regardless of the pipeline's status.
-            always {
-                // Clean up the local Docker image from the Jenkins agent to save space.
-                echo "Cleaning up local Docker image..."
-                try {
-                    // Executes a shell command to remove the Docker image.
-                    sh "docker rmi ${IMAGE_NAME}:latest"
-                } catch (Exception e) {
-                    // Catches and prints any errors during the image removal process.
-                    echo "Failed to remove image: ${e.getMessage()}"
-                }
-
+    }
+    post {
+        // This block runs after all stages have completed, regardless of the pipeline's status.
+        always {
+            // Clean up the local Docker image from the Jenkins agent to save space.
+            echo "Cleaning up local Docker image..."
+            try {
+                // Executes a shell command to remove the Docker image.
+                sh "docker rmi ${IMAGE_NAME}:latest"
+            } catch (Exception e) {
+                // Catches and prints any errors during the image removal process.
+                echo "Failed to remove image: ${e.getMessage()}"
             }
+
         }
     }
-}
