@@ -14,9 +14,24 @@ pipeline {
             choices: ['stag', 'beta', 'prod'],
             description: 'Select the environment to build and push'
         )
+        booleanParam(
+            name: 'IS_HOTFIX',
+            defaultValue: false,
+            description: 'Check this for an emergency hotfix. This will only deploy to prod.'
+        )
     }
 
     stages {
+        stage('Check for hotfixes'){
+            steps {
+                script{
+                    if(params.IS_HOTFIX && params.DEPLOY_ENV != 'prod'){
+                        error("Hotfixes can only be deployed to the 'prod' environment. Please select 'prod' and run again.")
+                    }
+                }
+            }
+        }
+
         stage('Code Lint') {
             steps {
                 script {
