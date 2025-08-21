@@ -16,22 +16,21 @@ pipeline {
                 }
             }
         }
+        stage('Push Docker Image') {
+            steps {
+                script {
+                    docker.withRegistry("https://${REGISTRY}", "${DOCKER_CREDENTIALS_ID}") {
+                        app.push("latest")
+                    }
+                }
+            }
+        }
     }
-    //     stage('Push Docker Image') {
-    //         steps {
-    //             script {
-    //                 docker.withRegistry("https://${REGISTRY}", "${DOCKER_CREDENTIALS_ID}") {
-    //                     app.push("latest")
-    //                 }
-    //             }
-    //         }
-    //     }
-    // }
 
-    // post {
-    //     always {
-    //         echo "Cleaning up local Docker image..."
-    //         sh(script: "docker rmi ${IMAGE_NAME}:latest", returnStatus: true)
-    //     }
-    // }
+    post {
+        always {
+            echo "Cleaning up local Docker image..."
+            sh(script: "docker rmi ${IMAGE_NAME}:latest", returnStatus: true)
+        }
+    }
 }
