@@ -1,8 +1,8 @@
 FROM python:3.12-slim-trixie AS builder
 
+# Remove PostgreSQL dependencies - not needed for SQLite
 RUN apt-get update && apt-get install -y \
     gcc \
-    libpq-dev \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
@@ -18,9 +18,8 @@ RUN uv pip install --system -r requirements.txt
 # --- Runtime stage ---
 FROM python:3.12-slim-trixie AS runner
 
-RUN apt-get update && apt-get install -y \
-    libpq-dev \
-    && rm -rf /var/lib/apt/lists/*
+# Remove PostgreSQL dependencies - not needed for SQLite
+# No additional packages needed for runtime
 
 WORKDIR /app
 
@@ -36,4 +35,5 @@ COPY --chown=app:app . .
 # Switch to the non-root user
 USER app
 
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "20000"]
 CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "20000"]
