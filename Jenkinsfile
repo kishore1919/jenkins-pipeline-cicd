@@ -9,6 +9,18 @@ pipeline {
     }
 
     stages {
+        stage('Code Lint') {
+            steps {
+                script {
+                    echo "Running flake8 lint checks..."
+                    sh """
+                        pip install flake8 >/dev/null
+                        flake8 --max-line-length=120 .
+                    """
+                }
+            }
+        }
+
         stage('Build Docker Image') {
             steps {
                 script {
@@ -16,6 +28,18 @@ pipeline {
                 }
             }
         }
+
+        stage('Trivy Scan') {
+            steps {
+                script {
+                    echo "Running Trivy scan on ${IMAGE_NAME}:latest..."
+                    sh """
+                        trivy image --exit-code 1 --severity HIGH,CRITICAL ${IMAGE_NAME}:latest
+                    """
+                }
+            }
+        }
+
         stage('Push Docker Image') {
             steps {
                 script {
