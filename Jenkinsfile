@@ -5,7 +5,7 @@ pipeline {
     environment {
         REGISTRY = "docker.io"
         IMAGE_NAME = "kishore19/fastapi"
-        DOCKER_CREDENTIALS_ID = "ed9cd9fc-c29f-4626-b8bd-6d6f5c44be9e"
+        DOCKER_CREDENTIALS_ID = "fb70dc5e-1a6d-4081-b431-a7a79dab7d39"
     }
 
     stages {
