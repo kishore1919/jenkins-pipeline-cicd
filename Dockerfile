@@ -36,4 +36,3 @@ COPY --chown=app:app . .
 USER app
 
 CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "20000"]
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "20000"]

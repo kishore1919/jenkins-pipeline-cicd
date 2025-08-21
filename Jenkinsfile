@@ -8,6 +8,14 @@ pipeline {
         DOCKER_CREDENTIALS_ID = "fb70dc5e-1a6d-4081-b431-a7a79dab7d39"
     }
 
+    parameters {
+        choice(
+            name: 'DEPLOY_ENV',
+            choices: ['stag', 'beta', 'prod'],
+            description: 'Select the environment to build and push'
+        )
+    }
+
     stages {
         stage('Code Lint') {
             steps {
@@ -23,7 +31,8 @@ pipeline {
         stage('Build Docker Image') {
             steps {
                 script {
-                    app = docker.build("${IMAGE_NAME}:latest")
+                    echo "Building Docker image for ${params.DEPLOY_ENV}..."
+                    app = docker.build("${IMAGE_NAME}:${params.DEPLOY_ENV}")
                 }
             }
         }
@@ -31,9 +40,9 @@ pipeline {
         stage('Trivy Scan') {
             steps {
                 script {
-                    echo "Running Trivy scan on ${IMAGE_NAME}:latest..."
+                    echo "Running Trivy scan on ${IMAGE_NAME}:${params.DEPLOY_ENV}..."
                     sh """
-                        trivy image --severity HIGH,CRITICAL ${IMAGE_NAME}:latest
+                        trivy image --severity HIGH,CRITICAL ${IMAGE_NAME}:${params.DEPLOY_ENV}
                     """
                 }
             }
@@ -43,7 +52,8 @@ pipeline {
             steps {
                 script {
                     docker.withRegistry("${REGISTRY}", "${DOCKER_CREDENTIALS_ID}") {
-                        app.push("latest")
+                        echo "Pushing Docker image to registry..."
+                        app.push("${params.DEPLOY_ENV}")
                     }
                 }
             }
@@ -53,7 +63,8 @@ pipeline {
     post {
         always {
             echo "Cleaning up local Docker image..."
-            sh(script: "docker rmi ${IMAGE_NAME}:latest", returnStatus: true)
+            sh(script: "docker rmi ${IMAGE_NAME}:${params.DEPLOY_ENV}", returnStatus: true)
+            sh "docker builder prune -f"
         }
     }
 }
